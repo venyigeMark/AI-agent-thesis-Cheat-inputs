@@ -1,10 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// Nagyon primitív Cheat Panel (roadmap 1. fázis). IMGUI-val, nem kell hozzá Canvas.
-/// F1-gyel ki/be kapcsolható. Az ember játékoson lévő CheatController-t állítja.
-/// Később lecserélhető rendes UI-ra, a CheatController marad ugyanaz.
-/// </summary>
+
 public class CheatPanelUI : MonoBehaviour
 {
     public CheatController target;
@@ -13,7 +9,7 @@ public class CheatPanelUI : MonoBehaviour
 
     void Update()
     {
-        // Ha az új Input System-et használod, ezt cseréld Keyboard.current.f1Key.wasPressedThisFrame-re
+        
         if (Input.GetKeyDown(toggleKey))
         {
             visible = !visible;

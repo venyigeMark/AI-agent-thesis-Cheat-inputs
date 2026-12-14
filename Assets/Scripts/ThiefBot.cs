@@ -1,10 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
-/// Szkriptelt (nem tanuló) tolvaj: elmegy a trófeához, felveszi, majd a kijárathoz megy.
-/// Tanításkor ez játszik az őrök ellen, felgyorsított időben.
-/// </summary>
+
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(CheatController))]
 public class ThiefBot : MonoBehaviour
@@ -39,10 +36,10 @@ public class ThiefBot : MonoBehaviour
         cheats = GetComponent<CheatController>();
     }
 
-    /// <summary>Az ArenaManager hívja epizód elején.</summary>
+    
     public void ResetBot(Vector3 spawnPos)
     {
-        agent.Warp(spawnPos);   // NavMesh-en teleportál (sima transform.position helyett!)
+        agent.Warp(spawnPos);   
         CurrentState = State.GoingToTrophy;
         repathTimer = 0f;
 
@@ -82,7 +79,7 @@ public class ThiefBot : MonoBehaviour
         }
     }
 
-    /// <summary>Az őr hívja, ha elkapta (később a WardenAgent-ből).</summary>
+    
     public void GetCaught()
     {
         if (CurrentState == State.Done) return;

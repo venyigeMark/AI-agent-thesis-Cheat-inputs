@@ -1,11 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
-/// A tolvaj (bot VAGY ember) csalásait tárolja és alkalmazza.
-/// A Cheat Panel UI és a ThiefBot is ezt a komponenst állítja,
-/// így tanításkor és éles teszten pontosan ugyanaz a mechanika fut.
-/// </summary>
+
 public class CheatController : MonoBehaviour
 {
     [Header("Csalás paraméterek")]
@@ -23,7 +19,7 @@ public class CheatController : MonoBehaviour
     [Tooltip("Olyan layer, amit az őrök raycastja NEM észlel")]
     public string invisibleLayer = "InvisiblePlayer";
 
-    NavMeshAgent navAgent;          // botnál van, embernél nincs
+    NavMeshAgent navAgent;          
     Renderer[] renderers;
 
     public float CurrentSpeed => baseSpeed * speedMultiplier;
@@ -36,7 +32,7 @@ public class CheatController : MonoBehaviour
         Apply();
     }
 
-    /// <summary>Minden módosítás után hívd meg (a Cheat Panel is ezt hívja).</summary>
+    
     public void Apply()
     {
         if (navAgent != null) navAgent.speed = CurrentSpeed;
@@ -45,8 +41,7 @@ public class CheatController : MonoBehaviour
         if (layer >= 0) SetLayerRecursive(gameObject, layer);
         else Debug.LogWarning($"[CheatController] Hiányzó layer: {(isInvisible ? invisibleLayer : visibleLayer)} (Project Settings → Tags and Layers)");
 
-        // Vizuális visszajelzés: félig átlátszó helyett egyszerűen elrejtjük a mesh-t.
-        // Ember játékosnál (first-person) ez úgyis alig látszik.
+        
         foreach (var r in renderers) r.enabled = !isInvisible;
     }
 
@@ -58,7 +53,7 @@ public class CheatController : MonoBehaviour
         Apply();
     }
 
-    /// <summary>A bot epizódonként véletlenszerű csalást kap (tanításhoz).</summary>
+    
     public void RandomizeCheats(float cheatChance, float maxSpeedMult, bool allowInvisible)
     {
         ResetCheats();
